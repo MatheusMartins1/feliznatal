@@ -55,7 +55,7 @@
       --video-ratio: 16/9;
       /* Altura máxima do vídeo. Padrão: cabe na primeira dobra junto com os textos
          (altura da tela menos --hero-texto, o espaço medido dos textos e da decoração). */
-      --hero-texto: calc(25.5rem + 20vw);
+      --hero-texto: calc(27.5rem + 20vw);
       --video-max-h: min(calc(80 * var(--vh)), max(170px, calc(100 * var(--vh)) - var(--hero-texto)));
       /* 9/16: --video-max-h: calc(80 * var(--vh)); */
       --video-max-w: 820px;
@@ -576,8 +576,16 @@
       100% { transform: translate(var(--dx), calc(var(--dy) + 40px)) scale(.3); opacity: 0; }
     }
     .hero__cruz {
-      display: block; width: clamp(26px, 2.4vw + 14px, 40px); height: auto; margin: 0 auto .6rem;
-      filter: drop-shadow(0 0 12px rgba(242, 217, 152, .6)) drop-shadow(0 0 26px rgba(242, 217, 152, .3));
+      display: block; width: clamp(54px, 4vw + 40px, 88px); height: auto; margin: 0 auto 1rem;
+      overflow: visible;
+      filter: drop-shadow(0 0 6px rgba(255, 236, 170, .9)) drop-shadow(0 0 22px rgba(242, 217, 152, .75)) drop-shadow(0 0 48px rgba(242, 217, 152, .45));
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero__cruz { animation: cruz-brilho 4s ease-in-out infinite; }
+    }
+    @keyframes cruz-brilho {
+      0%, 100% { filter: drop-shadow(0 0 6px rgba(255, 236, 170, .9)) drop-shadow(0 0 22px rgba(242, 217, 152, .75)) drop-shadow(0 0 48px rgba(242, 217, 152, .45)); }
+      50% { filter: drop-shadow(0 0 9px rgba(255, 240, 190, 1)) drop-shadow(0 0 32px rgba(242, 217, 152, .95)) drop-shadow(0 0 70px rgba(242, 217, 152, .6)); }
     }
     .hero__fe { display: grid; justify-items: center; margin-top: clamp(.6rem, 2vh, 1.2rem); text-align: center; }
     .hero__fe .footer__versiculo { margin: 0; }
@@ -648,14 +656,14 @@
        8. AJUSTES POR LARGURA (mobile-first: 360px é a base)
        ===================================================================== */
     @media (min-width: 600px) {
-      :root { --hero-texto: calc(28rem + 16vw); }
+      :root { --hero-texto: calc(30rem + 16vw); }
     }
     @media (min-width: 760px) {
       .deco--left, .deco--right { display: block; }
       .hero__title { max-width: 18ch; }
     }
     @media (min-width: 1100px) {
-      :root { --hero-texto: calc(33rem + 2vw); }
+      :root { --hero-texto: calc(35rem + 2vw); }
       .hero__content { max-width: 1000px; }
       .hero__title { max-width: none; }
     }
@@ -667,7 +675,7 @@
       .footer__versiculo p { font-size: 1.4rem; font-weight: 600; line-height: 1.35; }
       .footer__versiculo cite { font-size: .85rem; font-weight: 600; letter-spacing: .18em; }
       .play-overlay__label { letter-spacing: .08em; white-space: nowrap; font-size: .78rem; }
-      :root { --hero-texto: calc(27rem + 20vw); }
+      :root { --hero-texto: calc(29rem + 20vw); }
     }
     /* Celular alto (ex.: 390x844): cantos maiores ocupam o alto e o pé da tela */
     @media (max-width: 759px) and (min-height: 741px) {
@@ -910,7 +918,7 @@
 
     <div class="hero__content">
       <svg class="hero__cruz" viewBox="0 0 40 56" aria-hidden="true" focusable="false">
-        <path d="M16 0h8v16h16v8H24v32h-8V24H0v-8h16z" fill="#e3c47e"/>
+        <path d="M16 0h8v16h16v8H24v32h-8V24H0v-8h16z" fill="#f6dc8e"/>
       </svg>
       <p class="hero__kicker" data-config="nomes">Matheus &amp; Pamella</p>
       <h1 class="hero__title" data-config="tituloPrincipal">Vem aí o nosso melhor presente</h1>
