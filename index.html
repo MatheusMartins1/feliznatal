@@ -659,6 +659,16 @@
       .hero__content { max-width: 1000px; }
       .hero__title { max-width: none; }
     }
+    /* Celular: textos de apoio maiores e mais encorpados (Cormorant fino fica ilegível pequeno no fundo escuro) */
+    @media (max-width: 759px) {
+      .hero__kicker { font-size: .92rem; letter-spacing: .2em; font-weight: 700; }
+      .hero__subtitle { font-size: 1.55rem; font-weight: 600; line-height: 1.25; }
+      .footer__versiculo { max-width: 30ch; }
+      .footer__versiculo p { font-size: 1.4rem; font-weight: 600; line-height: 1.35; }
+      .footer__versiculo cite { font-size: .85rem; font-weight: 600; letter-spacing: .18em; }
+      .play-overlay__label { letter-spacing: .08em; white-space: nowrap; font-size: .78rem; }
+      :root { --hero-texto: calc(27rem + 20vw); }
+    }
     /* Celular alto (ex.: 390x844): cantos maiores ocupam o alto e o pé da tela */
     @media (max-width: 759px) and (min-height: 741px) {
       :root { --deco-canto: 44vw; }
