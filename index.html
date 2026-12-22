@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Matheus &amp; Pamella · Vem aí o nosso melhor presente</title>
-  <meta name="description" content="Matheus &amp; Pamella têm uma novidade para contar: neste Natal, a família vai crescer.">
+  <title>Feliz Natal</title>
+  <meta name="description" content="Um presente de Natal para você. Toque para abrir.">
   <meta name="theme-color" content="#0d281d">
   <!-- Open Graph: robôs de link não executam JS, então estes textos são fixos.
        Se mudar o CONFIG, atualize também estas duas linhas. -->
-  <meta property="og:title" content="Matheus &amp; Pamella · Vem aí o nosso melhor presente">
-  <meta property="og:description" content="Neste Natal, a família cresce.">
+  <meta property="og:title" content="Feliz Natal">
+  <meta property="og:description" content="Um presente de Natal para você. Toque para abrir.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <!-- Evita o pedido de /favicon.ico (404) no GitHub Pages -->
@@ -1041,7 +1041,7 @@
         var valor = CONFIG[el.getAttribute('data-config')];
         if (typeof valor === 'string' && valor.trim() !== '') el.textContent = valor;
       });
-      document.title = CONFIG.nomes + ' · ' + CONFIG.tituloPrincipal;
+      document.title = "Feliz Natal"; // não revela nada na aba nem na prévia do link
 
       /* ---------- Vídeo ---------- */
       var video = document.getElementById('video');
