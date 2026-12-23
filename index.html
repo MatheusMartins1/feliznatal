@@ -670,7 +670,7 @@
     }
     /* Celular: textos de apoio maiores e mais encorpados (Cormorant fino fica ilegível pequeno no fundo escuro) */
     @media (max-width: 759px) {
-      .hero__cruz { width: clamp(84px, 26vw, 120px); margin-bottom: 1.2rem; }
+      .hero__cruz { width: clamp(72px, 21vw, 104px); margin-bottom: 1rem; }
       .hero__kicker { font-size: clamp(1rem, 4.2vw, 1.15rem); letter-spacing: .16em; font-weight: 700; }
       .hero__subtitle { font-size: clamp(1.75rem, 7.6vw, 2.1rem); font-weight: 600; line-height: 1.2; }
       .footer__versiculo { max-width: 30ch; }
@@ -678,7 +678,7 @@
       .footer__versiculo cite { font-size: clamp(.95rem, 4vw, 1.05rem); font-weight: 600; letter-spacing: .16em; }
       .play-overlay__label { letter-spacing: .05em; white-space: nowrap; font-size: clamp(.8rem, 3.5vw, .9rem); }
       .hero__amor { font-size: clamp(1.15rem, 5vw, 1.4rem); }
-      .hero { padding-bottom: calc(34vw + 1.5rem + env(safe-area-inset-bottom, 0px)); }
+      .hero { padding-bottom: calc(16vw + 1rem + env(safe-area-inset-bottom, 0px)); }
       :root { --hero-texto: calc(47rem + 24vw); }
     }
     /* Celular alto (ex.: 390x844): cantos maiores ocupam o alto e o pé da tela */
@@ -1159,6 +1159,28 @@
         wrap.classList.add('has-error');
       });
 
+    })();
+
+    // Cabe numa tela só: se sobrar rolagem, encolhe o vídeo e depois, se preciso, a fonte base.
+    (function () {
+      var raiz = document.documentElement;
+      function sobra() { return raiz.scrollHeight - window.innerHeight; }
+      function caber() {
+        var cont = document.querySelector('.hero__content'), video = document.querySelector('video');
+        raiz.style.removeProperty('--video-max-h'); cont.style.zoom = '';
+        if (sobra() <= 0) return;
+        var h = video ? video.getBoundingClientRect().height : 0;
+        while (sobra() > 0 && h > 190) { h -= 8; raiz.style.setProperty('--video-max-h', h + 'px'); }
+        for (var i = 0; i < 4 && sobra() > 0; i++) {
+          var z = parseFloat(cont.style.zoom) || 1, alto = cont.getBoundingClientRect().height;
+          cont.style.zoom = Math.max(.55, z * (alto - sobra() - 2) / alto).toFixed(3);
+        }
+      }
+      var t; function agendar() { clearTimeout(t); t = setTimeout(caber, 80); }
+      window.addEventListener('resize', agendar);
+      window.addEventListener('load', caber);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(caber);
+      caber();
     })();
   </script>
 </body>
