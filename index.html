@@ -55,7 +55,7 @@
       --video-ratio: 16/9;
       /* Altura máxima do vídeo. Padrão: cabe na primeira dobra junto com os textos
          (altura da tela menos --hero-texto, o espaço medido dos textos e da decoração). */
-      --hero-texto: calc(27.5rem + 20vw);
+      --hero-texto: calc(32rem + 20vw);
       --video-max-h: min(calc(80 * var(--vh)), max(170px, calc(100 * var(--vh)) - var(--hero-texto)));
       /* 9/16: --video-max-h: calc(80 * var(--vh)); */
       --video-max-w: 820px;
@@ -589,6 +589,7 @@
     }
     .hero__fe { display: grid; justify-items: center; margin-top: clamp(.6rem, 2vh, 1.2rem); text-align: center; }
     .hero__fe .footer__versiculo { margin: 0; }
+    .hero__amor { margin: 1.3rem 0 0; font-family: var(--fonte-display); font-weight: 600; font-size: clamp(1.2rem, 1.05rem + .6vw, 1.5rem); line-height: 1.35; color: var(--dourado-claro); text-wrap: balance; }
     .footer__cruz { width: 26px; height: auto; margin-bottom: .4rem; filter: drop-shadow(0 0 10px rgba(242, 217, 152, .45)); }
     .footer__versiculo { margin: 0 0 1rem; max-width: 34ch; }
     .footer__versiculo p {
@@ -656,14 +657,14 @@
        8. AJUSTES POR LARGURA (mobile-first: 360px é a base)
        ===================================================================== */
     @media (min-width: 600px) {
-      :root { --hero-texto: calc(30rem + 16vw); }
+      :root { --hero-texto: calc(34.5rem + 16vw); }
     }
     @media (min-width: 760px) {
       .deco--left, .deco--right { display: block; }
       .hero__title { max-width: 18ch; }
     }
     @media (min-width: 1100px) {
-      :root { --hero-texto: calc(35rem + 2vw); }
+      :root { --hero-texto: calc(39.5rem + 2vw); }
       .hero__content { max-width: 1000px; }
       .hero__title { max-width: none; }
     }
@@ -675,8 +676,10 @@
       .footer__versiculo { max-width: 30ch; }
       .footer__versiculo p { font-size: clamp(1.55rem, 6.6vw, 1.85rem); font-weight: 600; line-height: 1.3; }
       .footer__versiculo cite { font-size: clamp(.95rem, 4vw, 1.05rem); font-weight: 600; letter-spacing: .16em; }
-      .play-overlay__label { letter-spacing: .05em; white-space: nowrap; font-size: clamp(.85rem, 3.8vw, .98rem); }
-      :root { --hero-texto: calc(34rem + 22vw); }
+      .play-overlay__label { letter-spacing: .05em; white-space: nowrap; font-size: clamp(.8rem, 3.5vw, .9rem); }
+      .hero__amor { font-size: clamp(1.15rem, 5vw, 1.4rem); }
+      .hero { padding-bottom: calc(34vw + 1.5rem + env(safe-area-inset-bottom, 0px)); }
+      :root { --hero-texto: calc(47rem + 24vw); }
     }
     /* Celular alto (ex.: 390x844): cantos maiores ocupam o alto e o pé da tela */
     @media (max-width: 759px) and (min-height: 741px) {
@@ -1017,6 +1020,7 @@
           <p data-config="versiculo">Eis que os filhos são herança do Senhor, e o fruto do ventre o seu galardão.</p>
           <cite data-config="versiculoRef">Salmos 127:3</cite>
         </blockquote>
+        <p class="hero__amor">Em 2027, o nosso amor completa dez anos<br>e, por bênção de Cristo, dá fruto.</p>
       </div>
     </div>
   </header>
